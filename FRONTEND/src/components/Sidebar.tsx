@@ -1,5 +1,9 @@
 import { Link } from "react-router-dom";
 function Sidebar() {
+  const logout = () => {
+    localStorage.removeItem("token");
+    window.location.href = "/login";
+  };
   return (
     <div className="sidebar">
       <h2>EMS</h2>
@@ -15,6 +19,11 @@ function Sidebar() {
       <br />
 
       <Link to="/settings">Settings</Link>
+
+      <br />
+      <br />
+
+      <button onClick={logout}>Logout</button>
     </div>
   );
 }

@@ -1,25 +1,23 @@
-import axios from "axios";
-
-const API_URL = "https://localhost:7212/api/employees";
+import api from "./api";
 
 export const getEmployees = () => {
-  return axios.get(API_URL);
+  return api.get("/employees");
 };
 
 export const addEmployee = (employee: any) => {
-  return axios.post(API_URL, employee);
+  return api.post("/employees", employee);
 };
 
 export const updateEmployee = (
   id: number,
   employee: any
 ) => {
-  return axios.put(
-    `${API_URL}/${id}`,
+  return api.put(
+    `/employees/${id}`,
     employee
   );
 };
 
 export const deleteEmployee = (id: number) => {
-  return axios.delete(`${API_URL}/${id}`);
+  return api.delete(`/employees/${id}`);
 };

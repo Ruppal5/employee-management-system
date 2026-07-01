@@ -18,6 +18,14 @@ function Employees() {
       .catch((error) => {
         console.log(error);
 
+        if (error.response?.status === 401) {
+          setError("Your session has expired. Please login again.");
+        } else if (error.response?.status === 403) {
+          setError("You don't have permission to view employees.");
+        } else {
+          setError("Failed to load employees.");
+        }
+
         setLoading(false);
       });
   }, []);
@@ -26,6 +34,7 @@ function Employees() {
   const [name, setName] = useState("");
   const [role, setRole] = useState("");
   const [editingId, setEditingId] = useState<number | null>(null);
+  const [error, setError] = useState("");
   if (loading) {
     return <h2>Loading employees...</h2>;
   }
@@ -72,8 +81,8 @@ function Employees() {
           if (editingId !== null) {
             updateEmployee(editingId!, {
               id: editingId,
-              name: name,
-              role: role,
+              name,
+              role,
             })
               .then((response) => {
                 setEmployees(
@@ -83,28 +92,26 @@ function Employees() {
                 );
 
                 setEditingId(null);
-
                 setName("");
-
+                setRole("");
+              })
+              .catch((error) => {
+                console.log(error);
+              });
+          } else {
+            addEmployee({
+              name,
+              role,
+            })
+              .then((response) => {
+                setEmployees([...employees, response.data]);
+                setName("");
                 setRole("");
               })
               .catch((error) => {
                 console.log(error);
               });
           }
-
-          addEmployee({
-            name: name,
-            role: role,
-          })
-            .then((response) => {
-              setEmployees([...employees, response.data]);
-              setName("");
-              setRole("");
-            })
-            .catch((error) => {
-              console.log(error);
-            });
 
           setName("");
           setRole("");
